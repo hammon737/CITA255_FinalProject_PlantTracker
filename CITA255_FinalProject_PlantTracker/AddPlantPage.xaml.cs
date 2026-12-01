@@ -49,6 +49,8 @@ public partial class AddPlantPage : ContentPage
         }
         else
         {
+            resultLabel.Text = "Incorrect Input";
+            DisplayAlert("Hang on", "You've inputted the wrong format. Please fix this and try again", "OK");
             return;
         }
         Plants.Add(new Plant { PlantNames = PlantName.Text, 

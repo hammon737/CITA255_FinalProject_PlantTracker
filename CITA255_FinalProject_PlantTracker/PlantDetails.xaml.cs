@@ -42,7 +42,7 @@ public partial class PlantDetails : ContentPage
             if (points == 0)
             {
                 Pic.Source = "cactidead.png";
-                Points.Text = $"Oh no! {Waterpage.names[index]} isn't looking so good. Make to water them tomorrow.";
+                Points.Text = $"Oh no! {Waterpage.names[index]} isn't looking so good. Make sure to water them tomorrow.";
             }
         }
         else if (TypeLabel.Text == "Flower")
@@ -60,7 +60,7 @@ public partial class PlantDetails : ContentPage
             if (points == 0)
             {
                 Pic.Source = "flowerdead.png";
-                Points.Text = $"Oh no! {Waterpage.names[index]} isn't looking so good. Make to water them tomorrow.";
+                Points.Text = $"Oh no! {Waterpage.names[index]} isn't looking so good. Make sure to water them tomorrow.";
             }
         }
         else if (TypeLabel.Text == "Shrub")
@@ -78,7 +78,7 @@ public partial class PlantDetails : ContentPage
             if (points == 0)
             {
                 Pic.Source = "shrubdead.png";
-                Points.Text = $"Oh no! {Waterpage.names[index]} isn't looking so good. Make to water them tomorrow.";
+                Points.Text = $"Oh no! {Waterpage.names[index]} isn't looking so good. Make sure to water them tomorrow.";
             }
         }
     }
