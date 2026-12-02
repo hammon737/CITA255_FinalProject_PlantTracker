@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Text.Json;
 
 namespace CITA255_FinalProject_PlantTracker;
 
@@ -53,10 +54,10 @@ public partial class AddPlantPage : ContentPage
             DisplayAlert("Hang on", "You've inputted the wrong format. Please fix this and try again", "OK");
             return;
         }
-        Plants.Add(new Plant { PlantNames = PlantName.Text, 
-            PlantTypes = PlantType.Text, 
-            WateringTimes = water,
-            PlantImage = PAvatar.Text});
+        //Plants.Add(new Plant { PlantNames = PlantName.Text, 
+        //    PlantTypes = PlantType.Text, 
+        //    WateringTimes = water,
+        //    PlantImage = PAvatar.Text});
         
 
         next++;
@@ -65,12 +66,22 @@ public partial class AddPlantPage : ContentPage
             next = 0;
         }
 
-        ListMaker.userInput = Plants;
+        //ListMaker.userInput = Plants;
         
+        ListMaker.userInput.Add(new Plant
+        {
+            PlantNames = PlantName.Text,
+            PlantTypes = PlantType.Text,
+            WateringTimes = water,
+            PlantImage = PAvatar.Text
+        });
+
         Waterpage.Avatar.Add(PAvatar.Text);
         Waterpage.names.Add(PlantName.Text);
 
+        
         resultLabel.Text = "Plant added";
+        Save();
     }
 
     private async void OnPlantSelected(object sender, SelectionChangedEventArgs e)
@@ -82,4 +93,33 @@ public partial class AddPlantPage : ContentPage
 
         await Shell.Current.GoToAsync("PlantDet");
     }
+
+    public string path = Path.Combine(FileSystem.AppDataDirectory, "planttracker.json");
+    public string wpath = Path.Combine(FileSystem.AppDataDirectory, "waterpage.json");
+    public void Save()
+    {
+        string json = JsonSerializer.Serialize(ListMaker.userInput);
+        string json2 = JsonSerializer.Serialize(Waterpage.Avatar);
+        string json3 = JsonSerializer.Serialize(Waterpage.names);
+        File.WriteAllText(path, json);
+    }
+    void Load()
+    {
+        if (!File.Exists(path))
+        {
+            return;
+        }
+        else
+        {
+            string json = File.ReadAllText(path);
+            List<Plant> saved = JsonSerializer.Deserialize<List<Plant>>(json);
+            foreach (Plant p in saved)
+            {
+                (ListMaker.userInput).Add(p);
+            }
+        }
+
+
+    }
+
 }

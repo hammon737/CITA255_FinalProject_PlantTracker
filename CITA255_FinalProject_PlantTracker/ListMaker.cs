@@ -7,6 +7,6 @@ namespace CITA255_FinalProject_PlantTracker
 {
     public static class ListMaker
     {
-        public static ObservableCollection <Plant> userInput;
+        public static ObservableCollection <Plant> userInput = new ObservableCollection<Plant>();
     }
 }

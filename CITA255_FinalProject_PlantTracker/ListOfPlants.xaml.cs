@@ -1,10 +1,13 @@
 using System.Collections.ObjectModel;
+using System.Text.Json;
 
 namespace CITA255_FinalProject_PlantTracker;
 
 public partial class ListOfPlants : ContentPage
 {
 	public ObservableCollection<Plant> newPlants => ListMaker.userInput;
+
+	
 
 	List<string> rows = new List<string>();
 
@@ -15,12 +18,20 @@ public partial class ListOfPlants : ContentPage
 
         BindingContext = this;
 
-		for (int i = 0; i < ListMaker.userInput.Count; i++)
+		Load();
+		
+		Save();
+
+		if (ListMaker.userInput != null )
 		{
-			rows.Add($"{ListMaker.userInput[i]}");
+			for (int i = 0; i < ListMaker.userInput.Count; i++)
+				{
+					rows.Add($"{ListMaker.userInput[i]}");
+				}
+			CountLabel.Text = rows.Count + " Plants";
 		}
 
-		CountLabel.Text = rows.Count + " Plants";
+		
 
     }
 
@@ -48,4 +59,29 @@ public partial class ListOfPlants : ContentPage
 		}
         await Shell.Current.GoToAsync($"PlantDet?index={index}");
 	}
+
+    public string path = Path.Combine(FileSystem.AppDataDirectory, "planttracker.json");
+    public void Save()
+    {
+        string json = JsonSerializer.Serialize(ListMaker.userInput);
+        File.WriteAllText(path, json);
+    }
+    void Load()
+    {
+        if (!File.Exists(path))
+        {
+            return;
+        }
+		else
+		{
+			string json = File.ReadAllText(path);
+			List<Plant> saved = JsonSerializer.Deserialize<List<Plant>>(json);
+			foreach (Plant p in saved)
+			{
+                (ListMaker.userInput).Add(p);
+			}
+		}
+        
+
+    }
 }
