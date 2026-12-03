@@ -7,6 +7,8 @@ public partial class AddPlantPage : ContentPage
 {
     
     public ObservableCollection<Plant> Plants { get; } = new ObservableCollection<Plant>();
+    public List<string> avatar => Waterpage.Avatar;
+    public List<string> names => Waterpage.names;
     public AddPlantPage()
     {
         InitializeComponent();
@@ -54,10 +56,6 @@ public partial class AddPlantPage : ContentPage
             DisplayAlert("Hang on", "You've inputted the wrong format. Please fix this and try again", "OK");
             return;
         }
-        //Plants.Add(new Plant { PlantNames = PlantName.Text, 
-        //    PlantTypes = PlantType.Text, 
-        //    WateringTimes = water,
-        //    PlantImage = PAvatar.Text});
         
 
         next++;
@@ -66,8 +64,7 @@ public partial class AddPlantPage : ContentPage
             next = 0;
         }
 
-        //ListMaker.userInput = Plants;
-        
+
         ListMaker.userInput.Add(new Plant
         {
             PlantNames = PlantName.Text,
@@ -94,14 +91,17 @@ public partial class AddPlantPage : ContentPage
         await Shell.Current.GoToAsync("PlantDet");
     }
 
-    public string path = Path.Combine(FileSystem.AppDataDirectory, "planttracker.json");
-    public string wpath = Path.Combine(FileSystem.AppDataDirectory, "waterpage.json");
+    public string path = Path.Combine(FileSystem.AppDataDirectory, "planttracker1.json");
+    public string wapath = Path.Combine(FileSystem.AppDataDirectory, "planttracker2.json");
+    public string wnpath = Path.Combine(FileSystem.AppDataDirectory, "planttracker3.json");
     public void Save()
     {
         string json = JsonSerializer.Serialize(ListMaker.userInput);
-        string json2 = JsonSerializer.Serialize(Waterpage.Avatar);
-        string json3 = JsonSerializer.Serialize(Waterpage.names);
+        string wajson = JsonSerializer.Serialize(Waterpage.Avatar);
+        string wnjson = JsonSerializer.Serialize(Waterpage.names);
         File.WriteAllText(path, json);
+        File.WriteAllText(wapath, wajson);
+        File.WriteAllText(wnpath, wnjson);
     }
     void Load()
     {
@@ -113,9 +113,21 @@ public partial class AddPlantPage : ContentPage
         {
             string json = File.ReadAllText(path);
             List<Plant> saved = JsonSerializer.Deserialize<List<Plant>>(json);
+            string wajson = File.ReadAllText(wapath);
+            List<string> saved2 = JsonSerializer.Deserialize<List<string>>(wajson);
+            string wnjson = File.ReadAllText(wnpath);
+            List<string> saved3 = JsonSerializer.Deserialize<List<string>>(wnjson);
             foreach (Plant p in saved)
             {
                 (ListMaker.userInput).Add(p);
+            }
+            foreach (string a in saved2)
+            {
+                (Waterpage.Avatar).Add(a);
+            }
+            foreach (string n in saved3)
+            {
+                (Waterpage.names).Add(n);
             }
         }
 
