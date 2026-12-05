@@ -13,6 +13,7 @@ namespace CITA255_FinalProject_PlantTracker
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                    fonts.AddFont("Pencil-Regular.ttf", "Pencil");
                 });
 
 #if DEBUG
