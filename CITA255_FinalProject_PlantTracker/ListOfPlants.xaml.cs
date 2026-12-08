@@ -27,7 +27,9 @@ public partial class ListOfPlants : ContentPage
 				{
 					rows.Add($"{ListMaker.userInput[i]}");
 				}
-			CountLabel.Text = rows.Count + " Plants";
+			{
+				CountLabel.Text = rows.Count + " Plants";
+			}
 		}
 		
 	}
