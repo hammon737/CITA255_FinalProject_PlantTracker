@@ -53,7 +53,7 @@ public partial class AddPlantPage : ContentPage
         else
         {
             resultLabel.Text = "Incorrect Input";
-            DisplayAlert("Hang on", "You've inputted the wrong format. Please fix this and try again", "OK");
+            DisplayAlert("Hang on", "You've got to input a time. Please fix this and try again", "OK");
             return;
         }
         
